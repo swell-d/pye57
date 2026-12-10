@@ -8,13 +8,11 @@ from pathlib import Path
 from pybind11.setup_helpers import ParallelCompile, Pybind11Extension, build_ext
 from setuptools import setup
 
-HERE = Path(__file__).parent
+# Compile the libE57Format sources in parallel (defaults to the CPU count;
+# override with NPY_NUM_BUILD_JOBS).
+ParallelCompile("NPY_NUM_BUILD_JOBS").install()
 
-# Enable parallel build (`default=0` uses all cores by default),
-# configurable/disableable with `MAX_JOBS` env var
-# (as of writing there's no standardised name for that var, see
-# https://github.com/pybind/pybind11/discussions/6057).
-ParallelCompile("MAX_JOBS", default=0).install()
+HERE = Path(__file__).parent
 
 about = {}
 with open(HERE / "src" / "pye57" / "__version__.py") as f:
@@ -146,7 +144,6 @@ setup(
         "License :: OSI Approved :: MIT License",
         "Programming Language :: Python",
         "Programming Language :: Python :: 3",
-        "Programming Language :: Python :: 3.10",
         "Programming Language :: Python :: 3.11",
         "Programming Language :: Python :: 3.12",
         "Programming Language :: Python :: 3.13",
@@ -156,5 +153,5 @@ setup(
     ],
     cmdclass={"build_ext": BuildExt},
     zip_safe=False,
-    python_requires=">=3.10",
+    python_requires=">=3.11",
 )
